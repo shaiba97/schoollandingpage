@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Roboto, Geist_Mono, Cairo } from "next/font/google";
+import {
+  Roboto,
+  Geist_Mono,
+  Cairo,
+  IBM_Plex_Sans,
+  Inter,
+} from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -20,6 +26,17 @@ const cairo = Cairo({
   subsets: ["latin", "arabic"],
 });
 
+// Faces reserved for the /subscribe wizard (scoped via .subscribe-theme).
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "Madar — The Next-Generation Multi-Tenant School ERP Suite",
   description:
@@ -30,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${roboto.variable} ${geistMono.variable} ${cairo.variable} h-full antialiased`}
+      className={`${roboto.variable} ${geistMono.variable} ${cairo.variable} ${plexSans.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {children}

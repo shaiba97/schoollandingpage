@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
   LayoutDashboard,
@@ -149,15 +150,15 @@ function Navbar() {
         </nav>
         <div className="flex items-center gap-2">
           <LanguageToggle />
-          <a
-            href="#contact"
+          <Link
+            href="/subscribe"
             className={cn(
               "hidden h-9 items-center rounded-lg px-4 text-sm font-semibold transition-colors md:inline-flex",
               PRIMARY_CTA,
             )}
           >
-            {t.requestDemo}
-          </a>
+            {t.subscribeCta}
+          </Link>
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -201,16 +202,16 @@ function Navbar() {
             ))}
             <div className="mt-3 space-y-2 border-t border-border pt-3">
               <LanguageToggle full />
-              <a
-                href="#contact"
+              <Link
+                href="/subscribe"
                 onClick={() => setOpen(false)}
                 className={cn(
                   "flex h-10 items-center justify-center rounded-lg text-sm font-semibold",
                   PRIMARY_CTA,
                 )}
               >
-                {t.requestDemo}
-              </a>
+                {t.subscribeCta}
+              </Link>
             </div>
           </div>
         </div>
@@ -531,8 +532,8 @@ function Pricing({ tiers }: { tiers: PricingTier[] }) {
                     </li>
                   ))}
                 </ul>
-                <a
-                  href="#contact"
+                <Link
+                  href="/subscribe"
                   className={cn(
                     "mt-7 inline-flex h-10 items-center justify-center rounded-lg text-sm font-semibold transition-colors",
                     popular
@@ -541,7 +542,7 @@ function Pricing({ tiers }: { tiers: PricingTier[] }) {
                   )}
                 >
                   {t.pricing.selectPlan}
-                </a>
+                </Link>
               </div>
             );
             })}
