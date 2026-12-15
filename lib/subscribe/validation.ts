@@ -9,7 +9,7 @@ import {
   isLevelKey,
   isSchoolType,
   isSecondaryType,
-  marketByCode,
+  marketByIso,
   type GradedLevelKey,
 } from "./constants";
 import { isReservedSlug, isValidSlugFormat, normalizeSlug } from "./slug";
@@ -77,7 +77,7 @@ export function validateSchoolInfo(state: SubscribeFormState): FieldErrors {
 
   if (!isSchoolType(state.schoolType)) errors.schoolType = "schoolType";
 
-  if (!marketByCode(state.countryCode)) errors.country = "country";
+  if (!marketByIso(state.countryCode)) errors.country = "country";
 
   const email = state.email.trim().toLowerCase();
   if (email.length > 320 || !EMAIL_PATTERN.test(email)) {

@@ -8,7 +8,7 @@ import {
   SECONDARY_TYPES,
   gradeName,
   isGradedLevel,
-  marketByCode,
+  marketByIso,
 } from "@/lib/subscribe/constants";
 import type {
   SubscribeFormState,
@@ -124,12 +124,12 @@ export function Review({
   );
   const selectedGraded = selectedLevels.filter(isGradedLevel);
   const hasSecondary = selectedLevels.includes("SECONDARY");
-  const market = marketByCode(form.countryCode);
+  const market = marketByIso(form.countryCode);
   const schoolTypeLabel = form.schoolType
     ? schoolCopy.schoolTypes[form.schoolType]
     : undefined;
   const countryLabel = market
-    ? `${locale === "ar" ? market.nameAr : market.name} · ${market.currency}`
+    ? `${locale === "ar" ? market.country.ar : market.country.en} · ${market.currency.code}`
     : undefined;
   const secondaryTypeLabels = SECONDARY_TYPES.filter((type) =>
     form.secondaryTypes.includes(type),

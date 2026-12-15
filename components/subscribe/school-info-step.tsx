@@ -13,7 +13,7 @@ import { useLandingLocale } from "@/components/landing/locale";
 import {
   MARKETS,
   SCHOOL_TYPES,
-  marketByCode,
+  marketByIso,
 } from "@/lib/subscribe/constants";
 import { resolveErrorText } from "@/lib/subscribe/errors";
 import { sanitizeSlugInput, slugify } from "@/lib/subscribe/slug";
@@ -98,11 +98,13 @@ export function SchoolInfoStep({
           ? "text-amber-700"
           : "text-foreground/50";
 
-  const market = marketByCode(form.countryCode);
+  const market = marketByIso(form.countryCode);
   const countryOptions = MARKETS.map((item) => ({
-    value: item.code,
-    label: locale === "ar" ? item.nameAr : item.name,
-  }));
+    value: item.iso,
+    label: locale === "ar" ? item.country.ar : item.country.en,
+  })).sort((left, right) =>
+    left.label.localeCompare(right.label, locale === "ar" ? "ar" : "en"),
+  );
 
   return (
     <div className="space-y-7">
@@ -260,7 +262,11 @@ export function SchoolInfoStep({
             onChange={(value) => onChange({ countryCode: value })}
             options={countryOptions}
             placeholder={copy.countryPh}
-            hint={market ? copy.currencyHint(market.currency) : undefined}
+            hint={
+              market
+                ? copy.currencyHint(market.currency.en, market.currency.code)
+                : undefined
+            }
             error={errors.country}
           />
           <TextField
