@@ -255,6 +255,12 @@ describe("validateAdmin", () => {
       validateAdmin(adminState({ adminEmail: "", adminPhone: "abc" })),
     ).toMatchObject({ adminPhone: "adminPhone" });
   });
+
+  it("accepts an administrator with only a phone number", () => {
+    expect(
+      validateAdmin(adminState({ adminEmail: "", adminPhone: "+249512345678" })),
+    ).toEqual({});
+  });
 });
 
 describe("phone or email contact", () => {
@@ -272,6 +278,11 @@ describe("phone or email contact", () => {
     expect(
       validateSchoolInfo(schoolState({ email: "", phone: "" })),
     ).toMatchObject({ email: "email" });
+  });
+  it("accepts a phone-only school with a short local number", () => {
+    expect(
+      validateSchoolInfo(schoolState({ email: "", phone: "50 482 1920" })),
+    ).toEqual({});
   });
 });
 

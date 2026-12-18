@@ -302,7 +302,7 @@ export function SchoolInfoStep({
           <div className="hidden md:block" aria-hidden />
           <TextField
             id="email"
-            label={copy.email}
+            label={`${copy.email} (${copy.optional})`}
             value={form.email}
             onChange={(value) => onChange({ email: value })}
             placeholder={copy.emailPh}
@@ -315,7 +315,8 @@ export function SchoolInfoStep({
           />
           <TextField
             id="phone"
-            label={optional(copy.phone)}
+            label={`${copy.phone} (${copy.optional})`}
+            hint={copy.phoneHint}
             value={form.phone}
             onChange={(value) => onChange({ phone: value })}
             placeholder={copy.phonePh}
