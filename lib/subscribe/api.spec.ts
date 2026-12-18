@@ -85,6 +85,7 @@ describe("submitOnboarding", () => {
       tenantId: "tenant-uuid",
       tenantSlug: "al-noor-academy",
       adminEmail: "sara@school.edu",
+      adminPhone: null,
     });
     expect(seenInput.endsWith("/api/public/onboarding")).toBe(true);
     expect(seenInit?.method).toBe("POST");

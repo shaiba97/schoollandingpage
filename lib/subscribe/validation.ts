@@ -80,12 +80,17 @@ export function validateSchoolInfo(state: SubscribeFormState): FieldErrors {
   if (!marketByIso(state.countryCode)) errors.country = "country";
 
   const email = state.email.trim().toLowerCase();
-  if (email.length > 320 || !EMAIL_PATTERN.test(email)) {
+  if (email.length > 320 || (email && !EMAIL_PATTERN.test(email))) {
     errors.email = "email";
   }
 
   const phone = state.phone.trim();
   if (phone && !PHONE_PATTERN.test(phone)) errors.phone = "phone";
+
+  // One contact channel is enough for the school: a phone or an email.
+  if (!email && !phone) {
+    errors.email = "email";
+  }
 
   if (state.addressLine.trim().length > 200) {
     errors.addressLine = "addressMax";
@@ -188,13 +193,18 @@ export function validateAdmin(state: SubscribeFormState): FieldErrors {
   }
 
   const adminEmail = state.adminEmail.trim().toLowerCase();
-  if (adminEmail.length > 320 || !EMAIL_PATTERN.test(adminEmail)) {
+  if (adminEmail.length > 320 || (adminEmail && !EMAIL_PATTERN.test(adminEmail))) {
     errors.adminEmail = "adminEmail";
   }
 
   const adminPhone = state.adminPhone.trim();
   if (adminPhone && !PHONE_PATTERN.test(adminPhone)) {
     errors.adminPhone = "adminPhone";
+  }
+
+  // One contact channel is enough for the administrator: a phone or an email.
+  if (!adminEmail && !adminPhone) {
+    errors.adminEmail = "adminEmail";
   }
 
   const password = state.adminPassword;
@@ -293,6 +303,9 @@ export function buildOnboardingPayload(
 
   const adminPhone = state.adminPhone.trim();
   if (adminPhone) payload.adminPhone = adminPhone;
+  if (!payload.adminEmail && !payload.adminPhone) {
+    throw new Error("The administrator needs a phone number or an email address");
+  }
 
   return payload;
 }

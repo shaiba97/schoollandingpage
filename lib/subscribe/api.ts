@@ -175,7 +175,8 @@ export async function submitOnboarding(
     !record ||
     typeof record.tenantId !== "string" ||
     typeof record.tenantSlug !== "string" ||
-    typeof record.adminEmail !== "string"
+    typeof record.adminEmail !== "string" &&
+    typeof record.adminPhone !== "string"
   ) {
     throw new OnboardingApiError("Unexpected server response", 500);
   }
@@ -184,7 +185,10 @@ export async function submitOnboarding(
     ok: true,
     tenantId: record.tenantId,
     tenantSlug: record.tenantSlug,
-    adminEmail: record.adminEmail,
+    adminEmail:
+      typeof record.adminEmail === "string" ? record.adminEmail : null,
+    adminPhone:
+      typeof record.adminPhone === "string" ? record.adminPhone : null,
   };
 }
 
@@ -194,12 +198,20 @@ export async function submitOnboarding(
  * school is already present.
  */
 export function buildAdminLoginUrl(
-  params: { adminEmail: string; tenantId: string },
+  params: {
+    adminEmail: string | null;
+    adminPhone?: string | null;
+    tenantId: string;
+  },
   baseUrl: string = adminBaseUrl(),
 ): string {
   const normalizedBase = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
   const url = new URL("login", normalizedBase);
-  url.searchParams.set("email", params.adminEmail);
+  if (params.adminEmail) {
+    url.searchParams.set("email", params.adminEmail);
+  } else if (params.adminPhone) {
+    url.searchParams.set("phone", params.adminPhone);
+  }
   url.searchParams.set("tenant", params.tenantId);
   url.searchParams.set("switch", "1");
   return url.toString();

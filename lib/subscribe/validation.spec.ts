@@ -237,6 +237,42 @@ describe("validateAdmin", () => {
       adminPhone: "adminPhone",
     });
   });
+
+  it("accepts an administrator with only a phone", () => {
+    expect(
+      validateAdmin(adminState({ adminEmail: "", adminPhone: "+249512345678" })),
+    ).toEqual({});
+  });
+
+  it("rejects an administrator with no contact channel", () => {
+    expect(
+      validateAdmin(adminState({ adminEmail: "", adminPhone: "" })),
+    ).toMatchObject({ adminEmail: "adminEmail" });
+  });
+
+  it("rejects an administrator with only an invalid phone", () => {
+    expect(
+      validateAdmin(adminState({ adminEmail: "", adminPhone: "abc" })),
+    ).toMatchObject({ adminPhone: "adminPhone" });
+  });
+});
+
+describe("phone or email contact", () => {
+  it("accepts a school with only a phone number", () => {
+    expect(
+      validateSchoolInfo(schoolState({ email: "", phone: "+249512345678" })),
+    ).toEqual({});
+  });
+
+  it("accepts a school with only an email address", () => {
+    expect(validateSchoolInfo(schoolState({ phone: "" }))).toEqual({});
+  });
+
+  it("rejects a school with no contact channel", () => {
+    expect(
+      validateSchoolInfo(schoolState({ email: "", phone: "" })),
+    ).toMatchObject({ email: "email" });
+  });
 });
 
 describe("validateStep", () => {

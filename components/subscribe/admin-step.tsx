@@ -72,7 +72,7 @@ export function AdminStep({
           />
           <TextField
             id="adminEmail"
-            label={copy.email}
+            label={`${copy.email} (${t.subscribe.school.optional})`}
             value={form.adminEmail}
             onChange={(value) => onChange({ adminEmail: value })}
             placeholder={copy.emailPh}
@@ -95,6 +95,7 @@ export function AdminStep({
             autoComplete="tel"
             inputMode="tel"
             maxLength={30}
+            hint={copy.phoneHint}
             error={errors.adminPhone}
           />
           <div className="hidden md:block" aria-hidden />

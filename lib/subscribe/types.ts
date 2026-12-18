@@ -91,7 +91,8 @@ export type OnboardingResult = {
   ok: true;
   tenantId: string;
   tenantSlug: string;
-  adminEmail: string;
+  adminEmail: string | null;
+  adminPhone: string | null;
 };
 
 /** Field path -> either a SubscribeErrorCode or a server-provided message. */

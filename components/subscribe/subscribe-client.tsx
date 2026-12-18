@@ -147,6 +147,7 @@ function SubscribeWizard() {
     if (!result) return;
     const target = buildAdminLoginUrl({
       adminEmail: result.adminEmail,
+      adminPhone: result.adminPhone,
       tenantId: result.tenantId,
     });
     const timer = window.setTimeout(() => {
@@ -390,6 +391,7 @@ function SuccessPanel({
   const { t } = useLandingLocale();
   const target = buildAdminLoginUrl({
     adminEmail: result.adminEmail,
+    adminPhone: result.adminPhone,
     tenantId: result.tenantId,
   });
 
